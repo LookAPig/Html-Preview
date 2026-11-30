@@ -17,7 +17,7 @@ window.TESWAY_PDP_BUY = {
       [p.range, 'km', 'Range', '<circle cx="6" cy="17.5" r="2"/><circle cx="18" cy="6.5" r="2"/><path d="M8 17.5h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>'],
       [x.torque, 'N·m', 'Torque', '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v3.5H16"/><path d="m12 12 3-2.5"/>'],
       [x.speed, 'km/h', 'Top speed', '<path d="M4.5 16.5a7.5 7.5 0 1 1 15 0"/><path d="m12 16.5 3.5-4.5"/><path d="M7 16.5h.01M17 16.5h.01"/>'],
-      [x.charge, 'h', 'Full charge', '<path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/>']
+      [x.charge, 'h', 'Charging', '<path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/>']
     ];
   },
   ship: {
@@ -88,17 +88,16 @@ window.TESWAY_PDP_BUY = {
       '<div class="pm__bars" aria-hidden="true">' + shots.map(function (s, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') + '</div>' +
       '<button class="arw pm__arw" type="button" data-dir="-1" aria-label="Previous photo">' + ico.prev + '</button>' +
       '<button class="arw pm__arw" type="button" data-dir="1" aria-label="Next photo">' + ico.next + '</button>' +
+      '<ul class="pm__chips" aria-label="Key specs">' + N.chips(p, x).map(function (c, i) {
+        return '<li style="--k:' + i + '">' + icon(c[3].replace(/<(path|circle)/g, '<$1 pathLength="1"')) +
+          '<span><b data-to="' + c[0] + '">' + c[0] + '</b><small>' + c[1] + '</small></span><em>' + c[2] + '</em></li>';
+      }).join('') + '</ul>' +
       '<div class="pm__3d" aria-hidden="true" inert><p class="pm__load"><i></i>Loading 3D model</p></div>' +
     '</div>' +
-    '<div class="pm__bar"><div class="pm__row">' +
-    '<ul class="pm__chips">' + N.chips(p, x).map(function (c, i) {
-      return '<li style="--k:' + i + '"><i>' + icon(c[3].replace(/<(path|circle)/g, '<$1 pathLength="1"')) + '</i>' +
-        '<span><b data-to="' + c[0] + '">' + c[0] + '</b><small>' + c[1] + '</small><em>' + c[2] + '</em></span></li>';
-    }).join('') + '</ul>' +
     '<div class="pm__mode" role="group" aria-label="View mode"><i class="pm__pill" aria-hidden="true"></i>' +
-      '<button type="button" data-mode="photo" aria-pressed="true">' + icon('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m3.5 16 5-5 4 4 2.5-2.5 5 5"/><circle cx="15.5" cy="9.5" r="1.5"/>') + 'Photos</button>' +
-      '<button type="button" data-mode="3d" aria-pressed="false">' + icon('<path d="M12 3.5 4.5 7.75v8.5L12 20.5l7.5-4.25v-8.5z"/><path d="m4.5 7.75 7.5 4.25 7.5-4.25M12 12v8.5"/>') + '3D view</button>' +
-    '</div></div></div>';
+      '<button type="button" data-mode="photo" aria-pressed="true">' + icon('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m3.5 16 5-5 4 4 2.5-2.5 5 5"/><circle cx="15.5" cy="9.5" r="1.5"/>') + '<span>Photos</span></button>' +
+      '<button type="button" data-mode="3d" aria-pressed="false">' + icon('<path d="M12 3.5 4.5 7.75v8.5L12 20.5l7.5-4.25v-8.5z"/><path d="m4.5 7.75 7.5 4.25 7.5-4.25M12 12v8.5"/>') + '<span>3D view</span></button>' +
+    '</div>';
 
   var track = media.querySelector('.pm__track');
   var now = 0;
@@ -110,22 +109,33 @@ window.TESWAY_PDP_BUY = {
     media.querySelectorAll('.pm__bars i').forEach(function (b, k) { b.classList.toggle('is-on', k === i); });
     media.querySelector('.pm__count b').textContent = '0' + (i + 1);
     media.classList.toggle('is-photo', !shots[i].cut);
+    first(i === 0);
   }
-  track.addEventListener('scroll', function () {
-    var i = Math.round(track.scrollLeft / track.clientWidth);
-    if (i !== now) mark(i);
-  }, { passive: true });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, run = 0;
+  function count(wait) {
+    if (calm) return;
+    var id = ++run;
     media.querySelectorAll('.pm__chips b').forEach(function (b, i) {
-      var to = +b.dataset.to, dp = to % 1 ? 1 : 0, t0 = performance.now() + 900 + i * 120;
+      var to = +b.dataset.to, dp = to % 1 ? 1 : 0, t0 = performance.now() + wait + i * 90;
       b.textContent = (0).toFixed(dp);
       (function tick(t) {
-        var k = Math.min(Math.max((t - t0) / 1100, 0), 1);
+        if (id !== run) return;
+        var k = Math.min(Math.max((t - t0) / 900, 0), 1);
         b.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dp);
         if (k < 1) requestAnimationFrame(tick);
       })(performance.now());
     });
   }
+  function first(on) {
+    if (on === media.classList.contains('is-first')) return;
+    media.classList.toggle('is-first', on);
+    if (on) count(150);
+  }
+  track.addEventListener('scroll', function () {
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i !== now) mark(i);
+  }, { passive: true });
+  setTimeout(function () { if (!now) first(true); }, 700);
 
   var box3d = media.querySelector('.pm__3d');
   function view(m) {
