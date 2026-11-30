@@ -76,7 +76,7 @@
 
 @media (min-aspect-ratio: 1/1) {
   .ch { padding-top: 5.5rem; }
-  .ch__banner { min-height: 26rem; align-items: center; }
+  .ch__banner { min-height: 32rem; align-items: center; }
   .ch__banner::after { background: linear-gradient(90deg, rgba(34, 34, 34, .78), rgba(34, 34, 34, .15) 60%, transparent); }
   .ch__banner img { object-position: 50% 55%; }
   .ch__copy { max-width: 38rem; padding: 3rem; }
