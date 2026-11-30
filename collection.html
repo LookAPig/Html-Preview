@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="css/ctrl.css?v=1">
   <link rel="stylesheet" href="css/guide.css?v=4">
   <link rel="stylesheet" href="css/faq.css?v=5">
+  <link rel="stylesheet" href="css/faqx.css?v=1">
   <link rel="stylesheet" href="css/btn.css?v=23">
 </head>
 <body>
@@ -127,17 +128,20 @@
       <div class="cr__ctrl guide__ctrl" id="guideCtrl"></div>
     </section>
 
-    <section class="faq" id="faq" aria-label="Frequently asked questions">
-      <header class="sec-head reveal">
-        <p class="eyebrow eyebrow--dot">FAQ</p>
-        <h2>Questions? <em>Answered.</em></h2>
-        <p class="sec-sub">Everything you need to know before your first ride.</p>
-        <div class="faq__more">
-          <p>Still curious? Our riders' crew replies in minutes.</p>
-          <a class="hbtn hbtn--line" href="#faq" data-chat>Chat with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </header>
-      <ol class="faq__list reveal" data-delay="1" id="faqList"></ol>
+    <section class="faq pfq" id="faq" aria-label="Frequently asked questions" data-faqx="auto">
+      <div class="pfq__side">
+        <header class="sec-head reveal">
+          <p class="eyebrow eyebrow--dot">FAQ</p>
+          <h2>Questions? <em>Answered.</em></h2>
+          <p class="sec-sub">Everything you need to know before your first ride. Still curious?
+            <a class="pfq__chat" href="#faq" data-chat><span>Chat with our riders' crew</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            and get an answer in minutes.</p>
+        </header>
+        <div class="pfq__cats reveal" data-delay="1" id="pfqCats" role="tablist" aria-label="FAQ topics"></div>
+      </div>
+      <div class="pfq__main reveal" data-delay="2">
+        <ol class="faq__list" id="pfqList" role="tabpanel"></ol>
+      </div>
     </section>
   </main>
 
@@ -163,8 +167,7 @@
   <script src="js/uses.js?v=20" defer></script>
   <script src="js/guide-data.js?v=2" defer></script>
   <script src="js/guide.js?v=3" defer></script>
-  <script src="js/faq-data.js?v=2" defer></script>
-  <script src="js/faq.js?v=3" defer></script>
+  <script src="js/faqx.js?v=1" defer></script>
   <script src="js/reveal.js?v=20" defer></script>
   <script src="js/xlink.js?v=1" defer></script>
 </body>

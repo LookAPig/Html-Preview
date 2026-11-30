@@ -24,9 +24,13 @@
   <link rel="stylesheet" href="css/scrollbar.css?v=20">
   <link rel="stylesheet" href="css/coll-card.css?v=8">
   <link rel="stylesheet" href="css/coll-card-meta.css?v=5">
-  <link rel="stylesheet" href="css/faq.css?v=5">
   <link rel="stylesheet" href="css/product.css?v=2">
-  <link rel="stylesheet" href="css/pdp.css?v=31">
+  <link rel="stylesheet" href="css/film.css?v=20">
+  <link rel="stylesheet" href="css/faq.css?v=5">
+  <link rel="stylesheet" href="css/faqx.css?v=1">
+  <link rel="stylesheet" href="css/vmodal.css?v=3">
+  <link rel="stylesheet" href="css/pdp.css?v=45">
+  <link rel="stylesheet" href="css/prw.css?v=3">
   <link rel="stylesheet" href="css/btn.css?v=23">
 </head>
 <body>
@@ -80,84 +84,70 @@
       <div class="psub__in">
         <a class="psub__name" id="psubName" href="#top" aria-label="Back to top"></a>
         <ul class="psub__list" id="psubList">
-          <li><a href="#highlights">Overview</a></li>
-          <li><a href="#specs">Specs</a></li>
-          <li><a href="#reviews">Dive-in</a></li>
+          <li><a href="#highlights">Highlights</a></li>
+          <li><a href="#film">Film</a></li>
+          <li><a href="#reviews">Reviews</a></li>
           <li><a href="#faq">FAQs</a></li>
-          <li><a href="#video">Video</a></li>
         </ul>
       </div>
     </div>
 
-    <section class="phi" id="highlights" aria-label="Highlights">
+    <section class="pfx" id="highlights" aria-label="Key features">
       <header class="sec-head reveal">
-        <p class="eyebrow eyebrow--dot" id="phiEyebrow">Why this bike</p>
+        <p class="eyebrow eyebrow--dot" id="pfxEyebrow">Why this bike</p>
         <h2>Built To <em>Go Far</em></h2>
-        <p class="sec-sub" id="phiSub"></p>
+        <p class="sec-sub" id="pfxSub"></p>
       </header>
-      <ul class="phi__stats reveal" data-delay="1" id="phiStats"></ul>
-      <div class="phi__feats" id="phiFeats"></div>
+      <div class="pfx__body reveal" data-delay="1" id="pfxBody"></div>
     </section>
 
-    <section class="psp" id="specs" aria-label="Tech specs">
+    <section class="film" id="film" aria-label="Brand film">
       <header class="sec-head reveal">
-        <p class="eyebrow eyebrow--dot">Tech specs</p>
-        <h2>Every <em>Detail</em></h2>
-        <p class="sec-sub">Real numbers, measured on real roads.</p>
+        <p class="eyebrow eyebrow--dot">Brand film</p>
+        <h2>See It <em>In Motion</em></h2>
+        <p class="sec-sub">Keep scrolling. The ride starts when the screen is yours.</p>
       </header>
-      <div class="psp__body">
-        <figure class="psp__fig reveal" id="pspFig"></figure>
-        <div class="psp__groups reveal" data-delay="1" id="pspGroups"></div>
+      <div class="film__track">
+        <div class="film__pin">
+          <div class="film__frame">
+            <img src="Images/hero-desktop.jpg" alt="" loading="lazy" decoding="async">
+            <video data-src="Images/hero.mp4" muted loop playsinline preload="none" aria-label="TESWAY brand film"></video>
+          </div>
+          <div class="film__hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><span>Scroll to play</span></div>
+          <div class="film__ui">
+            <div><p>TESWAY · Brand film 2026</p><strong>Go far <em>away.</em></strong></div>
+            <button class="film__sound" type="button" aria-pressed="false" aria-label="Turn sound on">
+              <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+              <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
-      <button class="hbtn hbtn--line psp__more" type="button" aria-expanded="false" aria-controls="pspGroups">Show all specs</button>
     </section>
 
-    <section class="prv" id="reviews" aria-label="Rider reviews">
+    <section class="prw" id="reviews" aria-label="Rider reviews">
       <header class="sec-head reveal">
         <p class="eyebrow eyebrow--dot">Rider reviews</p>
         <h2>Loved On <em>Every Road</em></h2>
+        <p class="sec-sub" id="prwSub"></p>
       </header>
-      <div class="prv__wrap">
-        <div class="prv__sum reveal" id="prvSum"></div>
-        <ul class="prv__list" id="prvList"></ul>
-      </div>
+      <div class="prw__sum reveal" data-delay="1" id="prwSum"></div>
+      <div class="prw__list-wrap reveal" data-delay="2" id="prwBox"></div>
     </section>
 
-    <section class="prel" id="related" aria-label="More bikes">
-      <div class="prel__top">
+    <section class="faq pfq" id="faq" aria-label="Frequently asked questions">
+      <div class="pfq__side">
         <header class="sec-head reveal">
-          <p class="eyebrow eyebrow--dot">Keep exploring</p>
-          <h2>Ride <em>Next</em></h2>
+          <p class="eyebrow eyebrow--dot">FAQ</p>
+          <h2>Questions? <em>Answered.</em></h2>
+          <p class="sec-sub">Everything you need to know before your first ride. Still curious?
+            <a class="pfq__chat" href="#faq" data-chat><span>Chat with our riders' crew</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            and get an answer in minutes.</p>
         </header>
-        <a class="hbtn hbtn--line prel__all" href="collection.html">All bikes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="pfq__cats reveal" data-delay="1" id="pfqCats" role="tablist" aria-label="FAQ topics" aria-orientation="horizontal"></div>
       </div>
-      <div class="prel__list" id="prelList"></div>
-    </section>
-
-    <section class="faq" id="faq" aria-label="Frequently asked questions">
-      <header class="sec-head reveal">
-        <p class="eyebrow eyebrow--dot">FAQ</p>
-        <h2>Questions? <em>Answered.</em></h2>
-        <p class="sec-sub">Everything you need to know before your first ride.</p>
-        <div class="faq__more">
-          <p>Still curious? Our riders' crew replies in minutes.</p>
-          <a class="hbtn hbtn--line" href="#faq" data-chat>Chat with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </header>
-      <ol class="faq__list reveal" data-delay="1" id="faqList"></ol>
-    </section>
-
-    <section class="pvid" id="video" aria-label="Product video">
-      <header class="sec-head reveal">
-        <p class="eyebrow eyebrow--dot">Video</p>
-        <h2>See It <em>In Motion</em></h2>
-        <p class="sec-sub">Press play and feel how it rides.</p>
-      </header>
-      <div class="pvid__frame reveal" data-delay="1" id="pvidFrame">
-        <video class="pvid__v" id="pvidV" poster="Images/hero-desktop.jpg" data-src="Images/hero.mp4" playsinline preload="none" loop></video>
-        <button class="pvid__play" id="pvidPlay" type="button" aria-label="Play video">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-        </button>
+      <div class="pfq__main reveal" data-delay="2">
+        <ol class="faq__list" id="pfqList" role="tabpanel"></ol>
       </div>
     </section>
   </main>
@@ -178,9 +168,10 @@
   <script src="js/scrollbar.js?v=21" defer></script>
   <script src="js/coll-data.js?v=5" defer></script>
   <script src="js/product.js?v=2" defer></script>
-  <script src="js/pdp.js?v=24" defer></script>
-  <script src="js/faq-data.js?v=2" defer></script>
-  <script src="js/faq.js?v=3" defer></script>
+  <script src="js/faqx.js?v=1" defer></script>
+  <script src="js/pdp.js?v=37" defer></script>
+  <script src="js/prw.js?v=2" defer></script>
+  <script src="js/film.js?v=20" defer></script>
   <script src="js/reveal.js?v=20" defer></script>
   <script src="js/xlink.js?v=1" defer></script>
 </body>

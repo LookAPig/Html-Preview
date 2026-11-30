@@ -3,7 +3,7 @@ window.TESWAY_PDP_BUY = {
   points: function (p, x) {
     return [
       [x.motor, x.torque + ' N·m of torque for steep climbs and quick starts at every light.'],
-      ['Up to ' + p.range + ' km range', x.battery + ' pack, removable and IPX6 sealed. Full charge in ' + x.charge + ' h.'],
+      ['Up to ' + p.range + ' km range', x.battery + ' pack, removable and IPX6 sealed.'],
       [x.tire, 'Grip and comfort on tarmac, gravel, sand and snow.'],
       [x.brake, 'Steady one-finger stopping power, even fully loaded and in the rain.'],
       [x.gears + ' · ' + x.sus, 'Smooth shifting and a planted, comfortable ride all day.'],
@@ -43,7 +43,73 @@ window.TESWAY_PDP_BUY = {
   deal: { name: 'Black Friday', sold: 33 },
   stock: { left: 7, of: 40 },
   bundle: ['battery', 'helmet', 'lock', 'bag'],
-  bundleNote: { battery: 'Doubles your range', helmet: 'MIPS · M/L', lock: 'Sold Secure Gold', bag: '24 L · Waterproof' }
+  bundleNote: { battery: 'Doubles your range', helmet: 'MIPS · M/L', lock: 'Sold Secure Gold', bag: '24 L · Waterproof' },
+  fx: function (p, x) {
+    var tire = (x.tire.match(/×\s*([\d.]+)/) || [0, 4])[1];
+    return [
+      { k: 'power', name: 'Power', at: [56, 64], z: 1.7, side: 'l', pin: 'Torque-sensing drive',
+        t: 'Climbs Like It\u2019s Flat', d: x.torque + ' N·m of instant torque pulls you up 30° grades, through sand, snow and gravel without breaking a sweat.',
+        stat: [x.torque, 'N·m', 'Peak torque'], chips: [x.motor, x.speed + ' km/h top speed'] },
+      { k: 'range', name: 'Range', at: [46, 46], z: 1.6, pin: x.battery.split(' · ').pop() + ' battery',
+        t: 'Ride All Weekend', d: 'Samsung cells in a removable, IPX6-sealed pack. Lock it in for the ride, slide it out to charge indoors.',
+        stat: [p.range, 'km', 'Max range'], chips: [x.battery, x.charge + ' h full charge'] },
+      { k: 'grip', name: 'Grip', at: [10, 72], z: 1.8, pin: tire + '" fat tread',
+        t: 'Any Road. Any Weather.', d: 'Wide, deep-lug tires float over sand and snow and stay planted on wet tarmac, so every surface feels like smooth road.',
+        stat: [tire, 'in', 'Tire width'], chips: [x.tire, x.sus] },
+      { k: 'control', name: 'Control', at: [36, 17], z: 1.7, pin: '3.5" color display',
+        t: 'Everything At Your Thumb', d: '5 assist levels, cruise control and live ride stats on a bright display, plus the TESWAY app on your phone.',
+        stat: [x.speed, 'km/h', 'Top speed'], chips: [x.brake, x.gears] }
+    ];
+  },
+  facts: [['97', '%', 'Would recommend'], ['4.9', '', 'Ride quality'], ['4.8', '', 'Value for money']],
+  rv: [
+    { n: 'Jake M.', c: 'Denver, CO', r: 5, t: 'Hills? What hills.', x: 'My commute has a 9% climb I used to dread. Now I pass road bikes on it with a grin. Assembly took 30 minutes, and the dual motors never even break a sweat. I have since taken it up two mountain passes and the battery still had more than half left at the top.', d: 'Nov 12, 2026', use: 'Daily commute', h: 24, img: ['Images/hero-trail.jpg', 'Images/scenes/scene-farm.jpg', 'Images/story-camp.jpg', 'Images/scenes/scene-fishing.jpg'] },
+    { n: 'Sofia R.', c: 'Austin, TX', r: 5, t: 'Range is the real deal', x: 'Did 128 km on one charge on mixed terrain with pedal assist 2. Battery still showed a bar left. Easily the most dependable ebike I have owned, and the app makes it simple to plan longer rides.', d: 'Oct 30, 2026', use: 'Weekend rides', h: 18, img: ['Images/scenes/scene-fishing.jpg', 'Images/hero-desktop.jpg'] },
+    { n: 'Liam K.', c: 'Portland, OR', r: 4, t: 'Solid build, heavy bike', x: 'Feels built like a tank and rides beautifully in the rain. Just know it is not light if you have stairs.', d: 'Oct 18, 2026', use: 'All weather', h: 9, img: [] },
+    { n: 'Priya S.', c: 'San Diego, CA', r: 5, t: 'Support was amazing', x: 'Had a question about the display settings and the crew replied in four minutes. Bike is a joy.', d: 'Sep 27, 2026', use: 'Leisure', h: 6, img: [] },
+    { n: 'Marcus T.', c: 'Chicago, IL', r: 5, t: 'Snow day? Still riding', x: 'The fat tires chew through slush that stops my car. Dual motors make it feel unstoppable in winter. Brakes stay confident even with ice on the rotors, and the display is easy to read with gloves on.', d: 'Sep 14, 2026', use: 'Winter riding', h: 15, img: ['Images/story-camp.jpg', 'Images/scenes/scene-hunting.jpg', 'Images/hero-trail.jpg'] },
+    { n: 'Emma L.', c: 'Seattle, WA', r: 5, t: 'Replaced our second car', x: 'School run, groceries and the office, all on one bike. We sold the second car after two months. The kids love the back seat and I love not looking for parking.', d: 'Aug 29, 2026', use: 'Family errands', h: 21, img: ['Images/story-family.jpg', 'Images/hero-family.jpg'] },
+    { n: 'Diego F.', c: 'Phoenix, AZ', r: 4, t: 'Brakes inspire confidence', x: 'Hydraulic discs stop hard even on long descents. Wish the kickstand were a bit sturdier, otherwise perfect.', d: 'Aug 11, 2026', use: 'Trail rides', h: 7, img: [] },
+    { n: 'Hannah W.', c: 'Boston, MA', r: 5, t: 'Smooth from the first ride', x: 'The torque sensor makes it feel like a normal bike, just with superpowers. The app is a nice bonus.', d: 'Jul 22, 2026', use: 'Daily commute', h: 11, img: ['Images/story-delivery.jpg'] },
+    { n: 'Ryan P.', c: 'Nashville, TN', r: 5, t: 'Carries everything I throw at it', x: 'Two panniers, a cooler and a week of groceries, and it still pulls away from lights like it is empty. Fits all my gear without any fuss and the rack feels rock solid on bumpy roads.', d: 'Jul 9, 2026', use: 'Cargo & errands', h: 13, img: ['Images/story-delivery.jpg', 'Images/scenes/scene-farm.jpg', 'Images/story-family.jpg', 'Images/scenes/scene-hunting.jpg', 'Images/hero-desktop.jpg'] },
+    { n: 'Chloe B.', c: 'Minneapolis, MN', r: 3, t: 'Great bike, slow shipping', x: 'The bike itself is fantastic, but my order took a week longer than quoted. Support kept me updated, and once it arrived I was riding in 20 minutes.', d: 'Jun 28, 2026', use: 'Leisure', h: 5, img: [] },
+    { n: 'Omar H.', c: 'Miami, FL', r: 5, t: 'Beach cruising made easy', x: 'Sand, boardwalk and bridges all feel the same on these tires. I did not expect a bike this heavy to feel so light and playful.', d: 'Jun 15, 2026', use: 'Weekend rides', h: 8, img: ['Images/brand-beyond.jpg'] },
+    { n: 'Grace T.', c: 'Salt Lake City, UT', r: 4, t: 'Winter-ready, but heavy to lift', x: 'Handles snowy hills better than my old car. Lifting it onto a rack takes two hands, so plan for a ramp.', d: 'Jun 2, 2026', use: 'Winter riding', h: 4, img: [] },
+    { n: 'Noah K.', c: 'Boulder, CO', r: 5, t: 'Trail ready right out of the box', x: 'Took it straight onto singletrack the day it arrived. The suspension fork soaks up roots and the torque is plenty for steep switchbacks.', d: 'May 20, 2026', use: 'Trail rides', h: 12, img: ['Images/hero-trail.jpg', 'Images/story-camp.jpg'] },
+    { n: 'Ava M.', c: 'Atlanta, GA', r: 5, t: 'Worth every penny', x: 'Smooth, quiet and surprisingly quick. My commute now takes less time than the train, and it is a lot more fun.', d: 'May 4, 2026', use: 'Daily commute', h: 10, img: [] }
+  ],
+  faq: function (p, x) {
+    return [
+      { k: 'ship', name: 'Shipping', q: [
+        ['How long does delivery take?', 'Most orders ship within 48 hours from our local warehouse and arrive in 3–7 business days. You get a tracking link the moment your bike leaves us.'],
+        ['Is shipping really free?', 'Yes. Every TESWAY ebike ships free to the contiguous US. Alaska, Hawaii and Canada ship at a flat rate shown at checkout.'],
+        ['How much assembly is needed?', 'Your bike arrives 90% assembled. Fit the handlebar, front wheel and pedals in about 20 minutes with the included tools, or follow our video guide.'],
+        ['Can I change my delivery address?', 'Contact us before your order ships and we will update it. We cannot deliver to PO boxes or freight forwarders.']
+      ] },
+      { k: 'battery', name: 'Battery & range', q: [
+        ['How far can I ride on one charge?', 'Up to ' + p.range + ' km in Eco mode. Real range depends on rider weight, terrain, wind and assist level.'],
+        ['How long does the battery take to charge?', 'A full charge takes about ' + x.charge + ' hours with the standard charger. The battery is removable, so you can charge it indoors.'],
+        ['Can I ride in the rain?', 'Yes. The battery and electronics are IPX6 sealed against heavy rain and spray. Just avoid pressure washers and riding through deep water.'],
+        ['How long will the battery last?', 'Our ' + x.battery + ' pack keeps over 80% of its capacity after 800 full charge cycles, which is several years of daily riding.']
+      ] },
+      { k: 'ride', name: 'Riding', q: [
+        ['How fast does it go?', 'Pedal assist and throttle reach ' + x.speed + ' km/h. You can lower the top speed in the app to match local rules.'],
+        ['Do I need a license?', 'In most US states no license or registration is needed for Class 1–3 ebikes. Check your local rules before riding on public roads.'],
+        ['What rider height does it fit?', 'Size M fits riders from 165 to 185 cm and size L from 180 to 200 cm. The size guide next to the size picker has the details.'],
+        ['How much weight can it carry?', 'Up to ' + x.load + ' kg including rider and cargo, so a full rack and a backpack are no problem.']
+      ] },
+      { k: 'care', name: 'Warranty & returns', q: [
+        ['What does the warranty cover?', 'Two years on the frame, motor, battery and electronics against manufacturing defects. Wear parts like tires, brake pads and chains are not covered.'],
+        ['What is your return policy?', 'Ride it for 30 days. If it is not the one, send it back in its original box for a full refund. We even arrange the pickup.'],
+        ['Where can I get it serviced?', 'Any local bike shop can service standard parts, and our partner network covers electrical work. Our crew can also guide you through fixes by video.']
+      ] },
+      { k: 'pay', name: 'Payment', q: [
+        ['Can I pay monthly?', 'Pay over 6, 12 or 24 months with Klarna or Affirm at checkout. Plans start from 0% APR for eligible customers.'],
+        ['Which payment methods do you accept?', 'Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay, Shop Pay and Klarna. Every checkout is encrypted.'],
+        ['Do you price match?', 'If you find the same model cheaper from an authorized dealer within 14 days of purchase, we refund the difference.']
+      ] }
+    ];
+  }
 };
 
 /* ==== pdp.js ==== */
@@ -533,6 +599,8 @@ window.TESWAY_PDP_BUY = {
       var secY = parseFloat(getComputedStyle(s).paddingTop) || 0;
       if (s.getBoundingClientRect().top <= r.bottom - secY / 2 + 8) cur = k;
     });
+    var last = secs[secs.length - 1];
+    if (last && last.getBoundingClientRect().top < window.innerHeight * 0.4) cur = secs.length - 1;
     pick(cur);
   }
   function ask() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
@@ -556,17 +624,134 @@ window.TESWAY_PDP_BUY = {
   } else bar.classList.add('is-in');
 })();
 
-/* video section: load on demand, click to play */
+/* key features: zoom-in part explorer */
 (function () {
-  var box = document.getElementById('pvidFrame'), v = document.getElementById('pvidV'), btn = document.getElementById('pvidPlay');
-  if (!box || !v || !btn) return;
-  if (window.matchMedia('(max-aspect-ratio: 999/1000)').matches) v.setAttribute('poster', 'Images/hero-mobile.jpg');
-  btn.addEventListener('click', function () {
-    if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
-    v.controls = true;
-    box.classList.add('is-play');
-    var pr = v.play();
-    if (pr && pr.catch) pr.catch(function () { box.classList.remove('is-play'); v.controls = false; });
+  var K = window.TeswayPDP, N = window.TESWAY_PDP_BUY;
+  var body = document.getElementById('pfxBody');
+  if (!K || !N || !N.fx || !body) return;
+  var p = K.p, x = K.x, list = N.fx(p, x), total = list.length;
+  var crumb = document.getElementById('pdpCrumb');
+  if (crumb && !crumb.innerHTML) {
+    crumb.innerHTML = '<a href="index.html">Home</a><span aria-hidden="true">/</span><a href="collection.html">Bikes</a>' +
+      '<span aria-hidden="true">/</span><b aria-current="page">' + p.name + '</b>';
+  }
+  document.title = p.name + ' | TESWAY · Go Far Away';
+  document.getElementById('pfxEyebrow').textContent = 'Why the ' + p.name;
+  document.getElementById('pfxSub').textContent = p.line;
+
+  var pad = function (n) { return (n < 9 ? '0' : '') + (n + 1); };
+  body.innerHTML =
+    '<div class="pfx__stage">' +
+      '<p class="pfx__ghost" aria-hidden="true"></p>' +
+      '<div class="pfx__bike"><img class="pfx__base" src="' + p.img + '-base.webp" alt="' + p.name + '" decoding="async">' +
+        '<img class="pfx__crank" src="' + p.img + '-crank.webp" alt="" decoding="async"></div>' +
+      '<i class="pfx__scan" aria-hidden="true"></i>' +
+      list.map(function (f, i) {
+        return '<button class="pfx__dot' + (f.side === 'l' ? ' is-l' : '') + '" type="button" data-i="' + i + '" style="--hx:' + f.at[0] + '%;--hy:' + f.at[1] + '%" aria-label="Show ' + f.name + '">' +
+          '<span class="pfx__pin">' + f.pin + '</span></button>';
+      }).join('') +
+      '<p class="pfx__count"><b>01</b> / ' + pad(total - 1) + '</p>' +
+    '</div>' +
+    '<div class="pfx__side">' +
+      '<div class="pfx__info" id="pfxInfo" role="tabpanel" aria-live="polite"></div>' +
+      '<div class="pfx__tabs" role="tablist" aria-label="Key features">' + list.map(function (f, i) {
+        return '<button class="pfx__tab" type="button" role="tab" id="pfxTab' + i + '" aria-controls="pfxInfo" aria-selected="false" tabindex="-1" data-i="' + i + '">' +
+          '<em>' + pad(i) + '</em><span><b>' + f.name + '</b><small>' + f.chips[0] + '</small></span><i class="pfx__bar"><i></i></i></button>';
+      }).join('') + '</div>' +
+    '</div>';
+
+  var stage = body.querySelector('.pfx__stage'), ghost = body.querySelector('.pfx__ghost'), info = body.querySelector('.pfx__info');
+  var tabs = [].slice.call(body.querySelectorAll('.pfx__tab')), dots = [].slice.call(body.querySelectorAll('.pfx__dot'));
+  var base = body.querySelector('.pfx__base'), crank = body.querySelector('.pfx__crank');
+  base.addEventListener('error', function () { base.src = p.img + '.webp'; crank.remove(); }, { once: true });
+  crank.addEventListener('error', function () { crank.remove(); }, { once: true });
+
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, on = -1, run = 0;
+  function count(b) {
+    var to = +b.dataset.to, dp = (b.dataset.to.split('.')[1] || '').length, id = ++run, t0 = performance.now() + 250;
+    if (calm || !to) return;
+    b.textContent = (0).toFixed(dp);
+    (function tick(t) {
+      if (id !== run) return;
+      var k = Math.min(Math.max((t - t0) / 800, 0), 1);
+      b.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dp);
+      if (k < 1) requestAnimationFrame(tick);
+    })(performance.now());
+  }
+  function go(i, focus) {
+    i = (i + total) % total;
+    if (i === on) return;
+    on = i;
+    var f = list[i];
+    body.dataset.on = f.k;
+    stage.style.setProperty('--ax', f.at[0] + '%');
+    stage.style.setProperty('--ay', f.at[1] + '%');
+    stage.style.setProperty('--z', f.z);
+    tabs.forEach(function (t, k) {
+      t.classList.toggle('is-on', k === i);
+      t.setAttribute('aria-selected', String(k === i));
+      t.tabIndex = k === i ? 0 : -1;
+    });
+    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    info.setAttribute('aria-labelledby', 'pfxTab' + i);
+    body.querySelector('.pfx__count b').textContent = pad(i);
+    ghost.innerHTML = '<span>' + f.stat[0] + '</span>';
+    info.innerHTML =
+      '<p class="pfx__tag" style="--k:0">' + pad(i) + ' · ' + f.name + '</p>' +
+      '<h3 class="pfx__t" style="--k:1">' + f.t + '</h3>' +
+      '<p class="pfx__d" style="--k:2">' + f.d + '</p>' +
+      '<p class="pfx__stat" style="--k:3"><b data-to="' + f.stat[0] + '">' + f.stat[0] + '</b><small>' + f.stat[1] + '</small><span>' + f.stat[2] + '</span></p>';
+    count(info.querySelector('b[data-to]'));
+    stage.classList.remove('is-scan');
+    void stage.offsetWidth;
+    stage.classList.add('is-scan');
+    if (focus) tabs[i].focus();
+  }
+  go(0);
+
+  body.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-i]');
+    if (b) go(+b.dataset.i);
   });
-  v.addEventListener('pause', function () { if (v.ended || v.currentTime === 0) { box.classList.remove('is-play'); v.controls = false; } });
+  body.querySelector('.pfx__tabs').addEventListener('keydown', function (e) {
+    var dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    go(on + dir, true);
+  });
+  body.addEventListener('animationend', function (e) {
+    if (e.animationName === 'pfx-fill') go(on + 1);
+  });
+  var hold = function (v) { return function () { body.classList.toggle('is-hold', v); }; };
+  body.addEventListener('pointerenter', hold(true));
+  body.addEventListener('pointerleave', hold(false));
+  body.addEventListener('focusin', hold(true));
+  body.addEventListener('focusout', hold(false));
+  if (!calm && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      body.classList.toggle('is-play', es[0].isIntersecting);
+    }, { threshold: 0.45 }).observe(body);
+  }
+})();
+
+/* faq: categories + accordion (shared faqx.js) */
+(function () {
+  var K = window.TeswayPDP, N = window.TESWAY_PDP_BUY, F = window.TeswayFAQ;
+  if (K && N && F) F.mount(N.faq(K.p, K.x));
+})();
+
+/* footer curtain: Chrome keeps a stale animation-range after --foot-s/e change */
+(function () {
+  var html = document.documentElement, raf = 0;
+  function kick() {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      html.classList.add('is-fkick');
+      void html.offsetWidth;
+      html.classList.remove('is-fkick');
+    });
+  }
+  window.addEventListener('load', kick);
+  window.addEventListener('resize', kick);
+  if (window.ResizeObserver) new ResizeObserver(kick).observe(document.body);
 })();
