@@ -24,16 +24,19 @@
         '<div class="pacc__pic">' + opts.map(function (o, i) {
           return '<img src="' + o.img + '" alt="' + o.alt + '" data-i="' + i + '" loading="lazy" decoding="async">';
         }).join('') +
+          (data.rider ? '<img class="pacc__rider" src="' + data.rider.src + '" alt="' + data.rider.alt + '" loading="lazy" decoding="async">' : '') +
           '<button class="pacc__hot" type="button" data-open hidden>' + plus + '</button>' +
         '</div>' +
         '<button class="pacc__chip" type="button" data-open hidden></button>' +
       '</div>' +
     '</div>' +
-    '<p class="pacc__stats" aria-live="polite"></p>' +
-    '<a class="pacc__more" href="' + data.cta.href + '">' + data.cta.label + svg('M9 6l6 6-6 6', 2) + '</a>';
+    '<div class="pacc__foot">' +
+      '<ul class="pacc__stats" aria-live="polite"></ul>' +
+      '<a class="hbtn hbtn--line pacc__more" href="' + data.cta.href + '">' + data.cta.label + svg('M9 6l6 6-6 6', 2) + '</a>' +
+    '</div>';
 
   var tabs = box.querySelector('.pacc__tabs'), tabBtns = box.querySelectorAll('.pacc__tab');
-  var stage = box.querySelector('.pacc__stage'), imgs = box.querySelectorAll('.pacc__pic img');
+  var stage = box.querySelector('.pacc__stage'), imgs = box.querySelectorAll('.pacc__pic img[data-i]');
   var hot = box.querySelector('.pacc__hot'), chip = box.querySelector('.pacc__chip');
   var stats = box.querySelector('.pacc__stats');
 
@@ -64,7 +67,7 @@
       chip.innerHTML = '<b>' + p.name + '</b><em>' + money(p.price) + '</em><i>' + plus + '</i>';
       if (!calm) { replay(hot, 'is-pop'); replay(chip, 'is-pop'); }
     }
-    stats.innerHTML = o.stats.map(function (s) { return '<span>' + s + '</span>'; }).join('');
+    stats.innerHTML = o.stats.map(function (s) { return '<li>' + s + '</li>'; }).join('');
     if (user && !calm) replay(stage, 'is-swap');
     var b = tabBtns[i];
     if (tabs.scrollWidth > tabs.clientWidth) {
