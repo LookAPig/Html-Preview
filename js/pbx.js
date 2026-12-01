@@ -86,7 +86,7 @@
       ['Stop', 'SRAM DB8 Stealth brakes', 'Four-piston, 200 mm rotors', '33%', '17%', 2.8,
         ['Four-piston calipers stop a loaded bike with one finger.', '200 mm Centerline rotors stay cool on long descents.'],
         [['Type', 'Hydraulic 4-piston'], ['Rotors', '200 mm 6-bolt'], ['Front / rear', 'DB8 Stealth']]]
-    ];
+    ].slice(0, 3);
     var plus = svg('M12 5v14M5 12h14', 2);
     parts.innerHTML = list.map(function (d, i) {
       return '<li class="ppt__card" style="--i:' + i + '">' +
