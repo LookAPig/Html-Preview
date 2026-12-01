@@ -56,12 +56,11 @@
 .psx__group { padding: 1.25rem 1.25rem 0.75rem; }
 .psx__group + .psx__group { border-top: 1px solid var(--line); }
 .psx__group h3 { display: flex; align-items: center; gap: 0.625rem; font-size: 0.9375rem; font-weight: 800; letter-spacing: -.01em; }
-.psx__group h3 i { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--bg-2); color: var(--volt); transition: background .4s var(--ease), color .4s var(--ease); }
+.psx__group h3 i { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--bg-2); color: var(--volt); }
 .psx__group h3 svg { width: 1rem; height: 1rem; }
 .psx__group h3 small { margin-left: auto; font-size: 0.6875rem; font-weight: 600; color: var(--muted); }
 .psx__group dl { display: grid; margin-top: 0.625rem; }
 .psx__group dl > div {
-  position: relative;
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: 1rem;
@@ -70,17 +69,7 @@
   font-size: 0.8125rem;
   line-height: 1.45;
 }
-.psx__group dl > div::before {
-  content: "";
-  position: absolute;
-  inset: -1px 0 auto;
-  height: 1px;
-  background: var(--volt);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform .45s var(--ease);
-}
-.psx__group dt { font-size: 0.6875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.7; color: var(--muted); transition: color .3s var(--ease); }
+.psx__group dt { font-size: 0.6875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.7; color: var(--muted); }
 .psx__group dd { font-weight: 600; }
 .psx.is-open .psx__group dl > div { animation: psx-row .55s var(--ease) calc(var(--g) * 60ms + var(--k) * 30ms + .1s) backwards; }
 @keyframes psx-row { from { opacity: 0; translate: 0 0.5rem; } }
@@ -131,9 +120,6 @@
 @media (hover: hover) {
   .psx__stats li:hover { box-shadow: 0 0 0 1px var(--line), 0 1rem 2rem -1.25rem rgba(34, 34, 34, .35); }
   .psx__stats li:hover::after { transform: scaleX(1); }
-  .psx__group:hover h3 i { background: var(--volt); color: #FFF; }
-  .psx__group dl > div:hover::before { transform: scaleX(1); }
-  .psx__group dl > div:hover dt { color: var(--volt); }
   .psx__toggle:hover { background: var(--bg-2); }
   .psx__toggle:hover .psx__ico::before { transform: scaleX(1); transform-origin: left center; }
 }
@@ -152,10 +138,10 @@
   .psx__group h3 i { width: 2.5rem; height: 2.5rem; }
   .psx__group h3 svg { width: 1.125rem; height: 1.125rem; }
   .psx__group h3 small { margin: -0.375rem 0 0; font-size: 0.75rem; }
-  .psx__group dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; margin-top: 0; }
-  .psx__group dl > div { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.25rem; padding: 0.875rem 0; font-size: 0.875rem; }
-  .psx__group dl > div:nth-child(-n+2) { border-top-color: transparent; }
-  .psx__group dt { font-size: 0.6875rem; }
+  .psx__group dl { margin-top: 0; }
+  .psx__group dl > div { grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; padding: 0.9375rem 0; font-size: 0.875rem; }
+  .psx__group dl > div:first-child { border-top-color: transparent; }
+  .psx__group dt { font-size: 0.75rem; line-height: 1.75; }
   .psx__toggle { padding: 1rem 1.25rem 1rem 1.75rem; }
   .psx__label { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 0.75rem; }
   .psx__label b { font-size: 0.9375rem; }
@@ -164,6 +150,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .psx__stats li, .psx__body, .psx__body::after, .psx__ico, .psx__group dl > div::before { transition-duration: .01s; transition-delay: 0s; }
+  .psx__stats li, .psx__body, .psx__body::after, .psx__ico { transition-duration: .01s; transition-delay: 0s; }
   .psx.is-open .psx__group dl > div { animation: none; }
 }

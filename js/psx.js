@@ -63,33 +63,40 @@
   var btn = fold.querySelector('.psx__toggle'), label = btn.querySelector('b');
 
   function setOpen(on) {
-    var from = body.offsetHeight;
+    var from = body.offsetHeight, t0 = btn.getBoundingClientRect().top;
     box.classList.toggle('is-open', on);
     btn.setAttribute('aria-expanded', String(on));
     body.setAttribute('aria-hidden', String(!on));
     label.textContent = on ? 'Hide full specs' : 'View full specs';
     body.style.height = '';
-    if (calm) return;
+    if (calm) { if (!on && t0 >= 0 && t0 < window.innerHeight) hold(t0); return; }
     body.style.transition = 'none';
     var to = body.offsetHeight;
     body.style.height = from + 'px';
     void body.offsetHeight;
     body.style.transition = '';
     body.style.height = to + 'px';
-    if (!on) scrollBack();
+    if (!on) pin(t0);
   }
   body.addEventListener('transitionend', function (e) {
     if (e.target === body && e.propertyName === 'height') body.style.height = '';
   });
-  function scrollBack() {
-    var nav = document.getElementById('nav'), bar = document.getElementById('psub');
-    var top = (nav ? nav.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 24;
-    var r = box.getBoundingClientRect();
-    if (r.top >= top) return;
-    var y = r.top + window.pageYOffset - top;
-    if (window.TeswayScrollTo) window.TeswayScrollTo(y, true); else window.scrollTo({ top: y, behavior: 'smooth' });
+  /* while folding, scroll in lockstep so the toggle stays where it was tapped instead of the page jumping */
+  function hold(t0) {
+    var d = btn.getBoundingClientRect().top - t0;
+    if (!d) return;
+    var y = window.pageYOffset + d;
+    if (window.TeswayScrollTo) window.TeswayScrollTo(y, false); else window.scrollTo({ top: y, behavior: 'instant' });
   }
-  btn.addEventListener('click', function () { setOpen(!box.classList.contains('is-open')); });
+  function pin(t0) {
+    var html = document.documentElement, end = performance.now() + 760;
+    var seen = t0 >= 0 && t0 < window.innerHeight;
+    html.style.overflowAnchor = 'none';
+    (function step(now) {
+      if (seen) hold(t0);
+      if (now < end) requestAnimationFrame(step); else html.style.overflowAnchor = '';
+    })(performance.now());
+  }  btn.addEventListener('click', function () { setOpen(!box.classList.contains('is-open')); });
 
   /* count the key stats up once they scroll into view */
   function count() {
