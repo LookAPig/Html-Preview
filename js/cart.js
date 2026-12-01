@@ -121,7 +121,7 @@ window.TESWAY_CART = {
   var body = document.body;
   var badge = btn.querySelector('.nav__badge');
   var cat = {};
-  d.products.forEach(function (p) { cat[p.id] = p; });
+  d.products.concat(window.TESWAY_CART_EXTRA || []).forEach(function (p) { cat[p.id] = p; });
 
   var lines = load();
   function load() {

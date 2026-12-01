@@ -1,0 +1,74 @@
+/* deal countdown: plain white card by default, photo banner when TESWAY deal.img is set */
+.pb__deal {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: #FFF;
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--text);
+  isolation: isolate;
+}
+.pb__deal.has-img { background: var(--text); box-shadow: none; color: #FFF; }
+.pb__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.1;
+  transition: scale 2s var(--ease);
+}
+.pb__cd.is-in .pb__bg { scale: 1; }
+.pb__deal.has-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(18, 18, 18, .84) 0%, rgba(18, 18, 18, .55) 60%, rgba(18, 18, 18, .3) 100%);
+}
+
+.pb__cd-tag { display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.625rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--volt); }
+.pb__cd-tag svg { width: 0.8125rem; height: 0.8125rem; animation: pb-blink 1.6s ease-in-out infinite; }
+.pb__cd-title { margin-top: 0.25rem; font-family: var(--font-en); font-size: 1.375rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; }
+.pb__cd-title em { font-style: normal; color: var(--muted); }
+.has-img .pb__cd-title em { color: rgba(255, 255, 255, .6); }
+.pb__cd-note { margin-top: 0.25rem; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.pb__cd-note b { color: var(--volt); font-weight: 800; }
+.has-img .pb__cd-note { color: rgba(255, 255, 255, .78); }
+.pb__cd.is-in .pb__cd-copy > * { animation: pb-up .6s calc(var(--d, 0s) + .15s) var(--ease) both; }
+.pb__cd.is-in .pb__cd-copy > :nth-child(2) { animation-delay: calc(var(--d, 0s) + .22s); }
+.pb__cd.is-in .pb__cd-copy > :nth-child(3) { animation-delay: calc(var(--d, 0s) + .29s); }
+
+.pb__flip { --fw: 1.1875rem; --fh: 1.75rem; --fs: 1rem; --fr: 0.25rem; --fgap: 2px; display: flex; align-items: flex-end; gap: 0.5rem; }
+.pb__flip .flip-sep { display: none; }
+.pb__flip .flip-unit { flex-direction: row; align-items: flex-end; gap: 0.1875rem; }
+.pb__flip .flip-unit small { padding-bottom: 0.1875rem; font-size: 0.6875rem; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.pb__flip .flip__half { background: #2E2E2E; }
+.pb__flip .flip__bottom { background: #262626; }
+.has-img .pb__flip .flip { color: var(--text); }
+.has-img .pb__flip .flip__half { background: #FFF; }
+.has-img .pb__flip .flip__bottom { background: #EDEDED; }
+.has-img .pb__flip .flip::after { background: rgba(0, 0, 0, .16); }
+.has-img .pb__flip .flip-unit small { color: rgba(255, 255, 255, .75); }
+.pb__cd.is-in .pb__flip .flip-unit { animation: pb-pop .5s calc(var(--d, 0s) + .3s) cubic-bezier(.34, 1.4, .64, 1) both; }
+.pb__cd.is-in .pb__flip .flip-unit:nth-child(3) { animation-delay: calc(var(--d, 0s) + .37s); }
+.pb__cd.is-in .pb__flip .flip-unit:nth-child(5) { animation-delay: calc(var(--d, 0s) + .44s); }
+.pb__cd.is-in .pb__flip .flip-unit:nth-child(7) { animation-delay: calc(var(--d, 0s) + .51s); }
+
+@media (min-aspect-ratio: 1/1) {
+  .pb__deal { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; padding: 1.25rem 1.5rem; }
+  .pb__cd-tag { font-size: 0.6875rem; }
+  .pb__cd-title { font-size: 1.875rem; }
+  .pb__cd-note { font-size: 0.8125rem; }
+  .pb__flip { --fw: 1.5rem; --fh: 2.125rem; --fs: 1.1875rem; gap: 0.625rem; }
+  .pb__flip .flip-unit small { font-size: 0.8125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb__bg { transition: none; scale: 1; }
+  .pb__cd.is-in .pb__cd-copy > *, .pb__cd.is-in .pb__flip .flip-unit { animation: none; }
+}

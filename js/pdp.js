@@ -40,8 +40,9 @@ window.TESWAY_PDP_BUY = {
   },
   svcFx: ['roll', 'tilt', 'pulse', 'hop'],
   model: '<div class="sketchfab-embed-wrapper"> <iframe title="Legend Monza 2016 eBike" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/f2f0db4692aa43cda2bcb6bf0fab3c10/embed"> </iframe> <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;"> <a href="https://sketchfab.com/3d-models/legend-monza-2016-ebike-f2f0db4692aa43cda2bcb6bf0fab3c10" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> Legend Monza 2016 eBike </a> by <a href="https://sketchfab.com/phixel" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> phixel </a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a></p></div>',
-  deal: { name: 'Black Friday', sold: 33 },
-  stock: { left: 7, of: 40 },
+  /* deal.img: background photo for the countdown card (leave '' for the plain white card), deal.pos: focal point */
+  deal: { name: 'Black Friday', img: 'Images/brand-beyond.jpg', pos: '70% 60%' },
+  stock: { left: 7 },
   bundle: ['battery', 'helmet', 'lock', 'bag'],
   bundleNote: { battery: 'Doubles your range', helmet: 'MIPS · M/L', lock: 'Sold Secure Gold', bag: '24 L · Waterproof' },
   fx: function (p, x) {
@@ -340,11 +341,12 @@ window.TESWAY_PDP_BUY = {
     '<p class="pb__apr">or <b>' + money(Math.ceil(p.price / d.apr.months)) + '/mo</b> for ' + d.apr.months + ' months at 0% APR with ' +
       '<img src="' + d.apr.logo + '" alt="' + d.apr.by + '" width="420" height="167" decoding="async"></p>');
   mod('pb__cd',
-    '<div class="pb__deal"><div class="pb__cd-copy"><p class="pb__cd-tag">' + ico.bolt + N.deal.name + ' deal</p>' +
-      '<p class="pb__cd-title">' + (p.was ? 'Save ' + money(p.was - p.price) + ' ' : 'Deal price ') + '<em>ends in</em></p></div>' +
-    '<div class="pb__flip" role="timer"></div>' +
-    '<div class="pb__stock"><p><span>Only <b>' + N.stock.left + '</b> left at this price</span><small>' + N.deal.sold + ' sold in 24 h</small></p>' +
-      '<i style="--w:' + (1 - N.stock.left / N.stock.of) + '"></i></div></div>');
+    '<div class="pb__deal' + (N.deal.img ? ' has-img' : '') + '">' +
+      (N.deal.img ? '<img class="pb__bg" src="' + N.deal.img + '" alt="" loading="lazy" decoding="async" style="object-position:' + (N.deal.pos || 'center') + '">' : '') +
+      '<div class="pb__cd-copy"><p class="pb__cd-tag">' + ico.bolt + N.deal.name + ' deal</p>' +
+        '<p class="pb__cd-title">' + (p.was ? 'Save ' + money(p.was - p.price) + ' ' : 'Deal price ') + '<em>ends in</em></p>' +
+        '<p class="pb__cd-note">Only <b>' + N.stock.left + '</b> left at this price</p></div>' +
+      '<div class="pb__flip" role="timer"></div></div>');
   mod('pb__opts',
     '<div class="pb__opt"><p class="pb__label">Color <span id="pnColor">' + sw(state.color).name + '</span></p>' +
       '<div class="pb__sw" role="radiogroup" aria-label="Color">' + p.colors.map(function (k, i) {
@@ -435,7 +437,7 @@ window.TESWAY_PDP_BUY = {
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
 
-  if (window.TeswayFlip && window.TESWAY_NOTICE) window.TeswayFlip.mount(buy.querySelector('.pb__flip'), window.TESWAY_NOTICE.deadline, ['Days', 'Hrs', 'Min', 'Sec']);
+  if (window.TeswayFlip && window.TESWAY_NOTICE) window.TeswayFlip.mount(buy.querySelector('.pb__flip'), window.TESWAY_NOTICE.deadline, ['d', 'h', 'm', 's']);
 
   /* state */
   var bar = $('pbar');

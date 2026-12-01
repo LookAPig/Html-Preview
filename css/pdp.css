@@ -1,4 +1,4 @@
-/* ==== pdp: media ==== */
+﻿/* ==== pdp: media ==== */
 .pn__grid { display: flex; flex-direction: column; gap: 1.75rem; }
 .pm { position: relative; transition: --tone .7s var(--ease); }
 .pm__rail { display: none; }
@@ -333,66 +333,6 @@
 .pb__apr img { width: auto; height: 0.875rem; }
 .pb__price.is-in .pb__apr { animation: pb-up .6s calc(var(--d, 0s) + .5s) var(--ease) both; }
 
-.pb__deal {
-  position: relative;
-  display: grid;
-  gap: 1.25rem;
-  padding: 1.25rem;
-  overflow: hidden;
-  border-radius: var(--r-lg);
-  background: var(--text);
-  color: #FFF;
-  isolation: isolate;
-}
-.pb__deal::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -6rem;
-  right: -5rem;
-  width: 16rem;
-  height: 16rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(254, 84, 22, .42), transparent 68%);
-  animation: pb-glow 5s ease-in-out infinite alternate;
-}
-@keyframes pb-glow { to { transform: translate(-3rem, 2rem) scale(1.25); opacity: .55; } }
-.pb__cd-tag { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--volt); }
-.pb__cd-tag svg { width: 1rem; height: 1rem; animation: pb-blink 1.6s ease-in-out infinite; }
-.pb__cd-title { margin-top: 0.5rem; font-family: var(--font-en); font-size: 1.875rem; line-height: 1; text-transform: uppercase; }
-.pb__cd-title em { display: block; font-style: normal; color: rgba(255, 255, 255, .45); }
-.pb__cd.is-in .pb__cd-copy { animation: pb-up .6s calc(var(--d, 0s) + .15s) var(--ease) both; }
-.pb__flip { --fw: 1.625rem; --fh: 2.5rem; --fs: 1.375rem; --fgap: 3px; display: flex; align-items: flex-start; justify-content: space-between; }
-.pb__flip .flip-unit { gap: 0.5rem; }
-.pb__flip .flip-unit small { font-size: 0.5625rem; letter-spacing: .18em; color: rgba(255, 255, 255, .5); }
-.pb__flip .flip-sep { line-height: 2.5rem; color: rgba(255, 255, 255, .3); }
-.pb__flip .flip__half { background: #363636; }
-.pb__flip .flip__bottom { background: #2F2F2F; }
-.pb__flip .flip::after { background: rgba(0, 0, 0, .55); }
-.pb__cd.is-in .pb__flip .flip-unit { animation: pb-pop .5s calc(var(--d, 0s) + .25s) cubic-bezier(.34, 1.4, .64, 1) both; }
-.pb__cd.is-in .pb__flip .flip-unit:nth-child(3) { animation-delay: calc(var(--d, 0s) + .32s); }
-.pb__cd.is-in .pb__flip .flip-unit:nth-child(5) { animation-delay: calc(var(--d, 0s) + .39s); }
-.pb__cd.is-in .pb__flip .flip-unit:nth-child(7) { animation-delay: calc(var(--d, 0s) + .46s); }
-.pb__stock { grid-column: 1 / -1; }
-.pb__stock p { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.75rem; color: rgba(255, 255, 255, .7); }
-.pb__stock b { color: var(--volt); }
-.pb__stock small { font-size: 0.75rem; color: rgba(255, 255, 255, .45); }
-.pb__stock i { position: relative; display: block; height: 0.375rem; margin-top: 0.5rem; overflow: hidden; border-radius: var(--r-pill); background: rgba(255, 255, 255, .12); }
-.pb__stock i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: repeating-linear-gradient(-45deg, var(--volt) 0 0.375rem, #FF7440 0.375rem 0.75rem);
-  background-size: 1.0607rem 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.4s calc(var(--d, 0s) + .4s) var(--ease);
-  animation: pb-stripe 1s linear infinite;
-}
-.pb__cd.is-in .pb__stock i::after { transform: scaleX(var(--w)); }
-@keyframes pb-stripe { to { background-position: 1.0607rem 0; } }
-
 .pb__opts { display: grid; gap: 1.25rem; }
 .pb__sw { display: flex; gap: 0.625rem; margin-top: 0.75rem; }
 .pb__dot {
@@ -660,10 +600,6 @@
   .pb__row s { font-size: 1.25rem; }
   .pb__save { font-size: 0.75rem; }
   .pb__mod + .pb__mod { margin-top: 1.75rem; padding-top: 1.75rem; }
-  .pb__deal { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.5rem 2rem; padding: 1.75rem; }
-  .pb__cd-title { font-size: 2.25rem; }
-  .pb__flip { --fw: 2rem; --fh: 3rem; --fs: 1.75rem; justify-content: flex-end; gap: 0.625rem; }
-  .pb__flip .flip-sep { line-height: 3rem; }
   .pb__bundle ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pb__add > svg:first-child { display: block; }
   .pb__add .pi__sum { display: inline; }
