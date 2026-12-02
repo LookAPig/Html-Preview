@@ -19,6 +19,7 @@
   min-height: 30rem;
   overflow: hidden;
   border-radius: var(--r-lg);
+  clip-path: inset(0 round var(--r-lg));
   background: var(--text);
   color: #FFF;
   isolation: isolate;
