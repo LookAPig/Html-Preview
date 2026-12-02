@@ -51,6 +51,7 @@ window.TESWAY_TMEGA = {
         { name: 'Press', href: '#foot' }
       ] },
       { title: 'Support', links: [
+        { name: 'Contact us', href: 'contact-us.html' },
         { name: 'Help center', href: '#foot' },
         { name: 'Warranty', href: '#foot' },
         { name: 'Shipping & returns', href: '#foot' },
