@@ -626,114 +626,16 @@ window.TESWAY_PDP_BUY = {
   } else bar.classList.add('is-in');
 })();
 
-/* key features: zoom-in part explorer */
+/* page title + breadcrumb */
 (function () {
-  var K = window.TeswayPDP, N = window.TESWAY_PDP_BUY;
-  var body = document.getElementById('pfxBody');
-  if (!K || !N || !N.fx || !body) return;
-  var p = K.p, x = K.x, list = N.fx(p, x), total = list.length;
-  var crumb = document.getElementById('pdpCrumb');
+  var K = window.TeswayPDP, crumb = document.getElementById('pdpCrumb');
+  if (!K) return;
+  var p = K.p;
   if (crumb && !crumb.innerHTML) {
     crumb.innerHTML = '<a href="index.html">Home</a><span aria-hidden="true">/</span><a href="collection.html">Bikes</a>' +
       '<span aria-hidden="true">/</span><b aria-current="page">' + p.name + '</b>';
   }
   document.title = p.name + ' | TESWAY · Go Far Away';
-  document.getElementById('pfxEyebrow').textContent = 'Why the ' + p.name;
-  document.getElementById('pfxSub').textContent = p.line;
-
-  var pad = function (n) { return (n < 9 ? '0' : '') + (n + 1); };
-  body.innerHTML =
-    '<div class="pfx__stage">' +
-      '<p class="pfx__ghost" aria-hidden="true"></p>' +
-      '<div class="pfx__bike"><img class="pfx__base" src="' + p.img + '-base.webp" alt="' + p.name + '" decoding="async">' +
-        '<img class="pfx__crank" src="' + p.img + '-crank.webp" alt="" decoding="async"></div>' +
-      '<i class="pfx__scan" aria-hidden="true"></i>' +
-      list.map(function (f, i) {
-        return '<button class="pfx__dot' + (f.side === 'l' ? ' is-l' : '') + '" type="button" data-i="' + i + '" style="--hx:' + f.at[0] + '%;--hy:' + f.at[1] + '%" aria-label="Show ' + f.name + '">' +
-          '<span class="pfx__pin">' + f.pin + '</span></button>';
-      }).join('') +
-      '<p class="pfx__count"><b>01</b> / ' + pad(total - 1) + '</p>' +
-    '</div>' +
-    '<div class="pfx__side">' +
-      '<div class="pfx__info" id="pfxInfo" role="tabpanel" aria-live="polite"></div>' +
-      '<div class="pfx__tabs" role="tablist" aria-label="Key features">' + list.map(function (f, i) {
-        return '<button class="pfx__tab" type="button" role="tab" id="pfxTab' + i + '" aria-controls="pfxInfo" aria-selected="false" tabindex="-1" data-i="' + i + '">' +
-          '<em>' + pad(i) + '</em><span><b>' + f.name + '</b><small>' + f.chips[0] + '</small></span><i class="pfx__bar"><i></i></i></button>';
-      }).join('') + '</div>' +
-    '</div>';
-
-  var stage = body.querySelector('.pfx__stage'), ghost = body.querySelector('.pfx__ghost'), info = body.querySelector('.pfx__info');
-  var tabs = [].slice.call(body.querySelectorAll('.pfx__tab')), dots = [].slice.call(body.querySelectorAll('.pfx__dot'));
-  var base = body.querySelector('.pfx__base'), crank = body.querySelector('.pfx__crank');
-  base.addEventListener('error', function () { base.src = p.img + '.webp'; crank.remove(); }, { once: true });
-  crank.addEventListener('error', function () { crank.remove(); }, { once: true });
-
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, on = -1, run = 0;
-  function count(b) {
-    var to = +b.dataset.to, dp = (b.dataset.to.split('.')[1] || '').length, id = ++run, t0 = performance.now() + 250;
-    if (calm || !to) return;
-    b.textContent = (0).toFixed(dp);
-    (function tick(t) {
-      if (id !== run) return;
-      var k = Math.min(Math.max((t - t0) / 800, 0), 1);
-      b.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dp);
-      if (k < 1) requestAnimationFrame(tick);
-    })(performance.now());
-  }
-  function go(i, focus) {
-    i = (i + total) % total;
-    if (i === on) return;
-    on = i;
-    var f = list[i];
-    body.dataset.on = f.k;
-    stage.style.setProperty('--ax', f.at[0] + '%');
-    stage.style.setProperty('--ay', f.at[1] + '%');
-    stage.style.setProperty('--z', f.z);
-    tabs.forEach(function (t, k) {
-      t.classList.toggle('is-on', k === i);
-      t.setAttribute('aria-selected', String(k === i));
-      t.tabIndex = k === i ? 0 : -1;
-    });
-    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
-    info.setAttribute('aria-labelledby', 'pfxTab' + i);
-    body.querySelector('.pfx__count b').textContent = pad(i);
-    ghost.innerHTML = '<span>' + f.stat[0] + '</span>';
-    info.innerHTML =
-      '<p class="pfx__tag" style="--k:0">' + pad(i) + ' · ' + f.name + '</p>' +
-      '<h3 class="pfx__t" style="--k:1">' + f.t + '</h3>' +
-      '<p class="pfx__d" style="--k:2">' + f.d + '</p>' +
-      '<p class="pfx__stat" style="--k:3"><b data-to="' + f.stat[0] + '">' + f.stat[0] + '</b><small>' + f.stat[1] + '</small><span>' + f.stat[2] + '</span></p>';
-    count(info.querySelector('b[data-to]'));
-    stage.classList.remove('is-scan');
-    void stage.offsetWidth;
-    stage.classList.add('is-scan');
-    if (focus) tabs[i].focus();
-  }
-  go(0);
-
-  body.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-i]');
-    if (b) go(+b.dataset.i);
-  });
-  body.querySelector('.pfx__tabs').addEventListener('keydown', function (e) {
-    var dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!dir) return;
-    e.preventDefault();
-    go(on + dir, true);
-  });
-  body.addEventListener('animationend', function (e) {
-    if (e.animationName === 'pfx-fill') go(on + 1);
-  });
-  var hold = function (v) { return function () { body.classList.toggle('is-hold', v); }; };
-  body.addEventListener('pointerenter', hold(true));
-  body.addEventListener('pointerleave', hold(false));
-  body.addEventListener('focusin', hold(true));
-  body.addEventListener('focusout', hold(false));
-  if (!calm && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      body.classList.toggle('is-play', es[0].isIntersecting);
-    }, { threshold: 0.45 }).observe(body);
-  }
 })();
 
 /* faq: categories + accordion (shared faqx.js) */
