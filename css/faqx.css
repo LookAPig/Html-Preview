@@ -1,5 +1,7 @@
 /* ==== faqx: faq with categories (needs faq.css + btn.css) ==== */
 .pfq { --pfq-top: 6rem; }
+/* last section: keep the list clear of the footer, which pulls up and pushes this block down */
+main > section.pfq { min-height: 100svh; padding-bottom: calc(var(--sec-y) + 6rem); }
 .pfq__chat { display: inline-flex; align-items: baseline; gap: 0.25rem; color: var(--text); font-weight: 600; transition: color .3s var(--ease); }
 .pfq__chat span {
   background:
@@ -60,6 +62,7 @@
 }
 
 @media (min-aspect-ratio: 1/1) {
+  main > section.pfq { min-height: calc(100svh + 4rem); padding-bottom: calc(var(--sec-y) + 8rem); }
   .pfq__side { position: sticky; top: calc(var(--nav-top, var(--bar-h)) + var(--pfq-top)); }
   .pfq__cats { gap: 0.625rem; margin-top: 2.5rem; }
   .pfq__cat { height: 3rem; padding: 0 0.5rem 0 1.25rem; font-size: 0.9375rem; }
